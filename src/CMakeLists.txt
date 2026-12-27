@@ -3,6 +3,8 @@ add_library(big_math STATIC
         decimal.cpp
 )
 
+add_library(big_math::big_math ALIAS big_math)
+
 target_include_directories(big_math
     PUBLIC
         ${PROJECT_SOURCE_DIR}/include
