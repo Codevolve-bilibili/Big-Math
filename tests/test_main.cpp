@@ -1,8 +1,7 @@
 #ifdef _WIN32
 #include <windows.h>
+#include <iostream>
 #endif // #ifdef _WIN32
-#include <integer.hpp>
-#include <decimal.hpp>
 
 #ifdef _WIN32
 namespace {
@@ -33,9 +32,17 @@ namespace {
 } // namespace
 #endif // #ifdef _WIN32
 
-int main() {
+#define DOCTEST_CONFIG_IMPLEMENT
+#include "doctest/doctest.h"
+
+int main(int argc, char** argv) {
 #ifdef _WIN32
     [[maybe_unused]] console_cp_guard guard;
-#endif // #ifdef _WIN32
-    std::cout << "测试成功(啥也没测)\n";
+#endif
+    doctest::Context context(argc, argv);
+    int result = context.run();
+    if (context.shouldExit()) {
+        return result;
+    }
+    return result;
 }

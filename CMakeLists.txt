@@ -33,5 +33,6 @@ set(CMAKE_C_EXTENSIONS OFF)
 
 enable_testing()
 
+add_subdirectory(third_party/doctest)
 add_subdirectory(tests)
 add_subdirectory(src)
